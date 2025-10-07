@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ player.name }} Reviews{% endblock %}
+{% block titleonpage %}Reviews for {{ player.name }} {{ player.surname }}{% endblock %}
+{% block subtitle %}See what others think about this player!{% endblock %}
+{% block button_text %}Back to Players{% endblock %}
+{% block body %}
+    <h2>Reviews for {{ player.name }} {{ player.surname }}</h2>
+    <ul>
+        {% for review in reviews %}
+            <li>
+                <strong>{{ review.user.name }}</strong>: {{ review.comment }} (Rating: {{ review.mark }}) (Date: {{ review.creationDate|date('Y-m-d') }})
+            </li>
+        {% else %}
+            <li>No reviews yet.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

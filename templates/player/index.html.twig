@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello PlayerController!{% endblock %}
+
+{% block titleonpage %}La liste de nos Joueurs{% endblock %}
+{% block subtitle %}Donnez votre avis !{% endblock %}
+{% block button_text %}Voir la liste{% endblock %}
+{% block body %}
+<section id="scroll">
+            <div class="container px-5">
+                <div class="row gx-5 align-items-center lineitem">
+                    {% for player in players %}
+                    <div class="col-lg-6 order-lg-2">
+                        <div class="card" style="width: 18rem;">
+                            <img src="{{ asset('assets/img/unknow.png') }}" class="card-img-top" alt="...">
+                            <div class="card-body">
+                                <h5 class="card-title">
+                                    {{ player.name }}, {{ player.surname }}
+                                    {% set total = 0 %}
+                                    {% set count = player.reviews|length %}
+                                    {% if count > 0 %}
+                                        {% for review in player.reviews %}
+                                            {% set total = total + review.mark %}
+                                        {% endfor %}
+                                        - Moyenne : {{ (total / count)|number_format(2) }}
+                                    {% else %}
+                                        - Pas encore de note
+                                    {% endif %}
+                                </h5>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">{{ player.birthdate|date('Y-m-d') }}</li>
+                                <li class="list-group-item">{{ player.category.name }}</li>
+                                <li class="list-group-item">{{ player.level.name }}</li>
+                            </ul>
+                            <div class="card-body">
+                                <a href="{{ path('app_review_new') }}" class="card-link">Donner un Avis</a>
+                                <a href="{{ path('app_review_player', {'playerId': player.id}) }}" class="card-link">Voir les Avis</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    
+                </div>
+            </div>
+        </section>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Post a Review{% endblock %}
+{% block titleonpage %}Postez un avis{% endblock %}
+{% block subtitle %}Donnez votre avis sur un de nos joueurs !{% endblock %}
+
+
+{% block body %}
+    <h1>Post a Review</h1>
+
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }}">{{ message }}</div>
+        {% endfor %}
+    {% endfor %}
+
+    <form method="post">
+        <div class="form-group">
+            <label for="player">Player</label>
+            <select class="form-control" id="player" name="player" required>
+                <option value="" disabled selected>Choose a player</option>
+                {% for player in players %}
+                    <option value="{{ player.id }}">{{ player.name }} {{ player.surname }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="rating">Rating (1-5)</label>
+            <input type="number" class="form-control" id="rating" name="rating" min="1" max="5" required>
+        </div>
+
+        <div class="form-group">
+            <label for="content">Comment</label>
+            <textarea class="form-control" id="content" name="content" rows="5" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit Review</button>
+    </form>
+{% endblock %}

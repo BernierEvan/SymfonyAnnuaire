@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}My Reviews{% endblock %}
+{% block titleonpage %}Mes Avis{% endblock %}
+{% block subtitle %}Voici la liste de mes avis sur les joueurs !{% endblock %}
+{% block body %}
+    <h1>My Reviews</h1>
+
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }}">{{ message }}</div>
+        {% endfor %}
+    {% endfor %}
+
+    {% if reviews is empty %}
+        <p>You haven't posted any reviews yet.</p>
+    {% else %}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Player</th>
+                    <th>Rating</th>
+                    <th>Comment</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for review in reviews %}
+                    <tr>
+                        <td>{{ review.creationDate ? review.creationDate|date('d/m/Y') : '' }}</td>
+                        <td>{{ review.player.name }} {{ review.player.surname }}</td>
+                        <td>{{ review.mark }}</td>
+                        <td>{{ review.comment }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}
